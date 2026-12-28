@@ -6,7 +6,15 @@
 
 Configurador oficial e nativo para Linux do mouse gamer **Clanm Mouse Slits V2** (controlador Wuxi Instant Microelectronics **A825**, USB IDs `30fa:1040` / `30fa:1201`).
 
-Permite configurar todos os botões, DPI, Polling Rate, macros e os 14 modos de iluminação RGB diretamente no Linux, sem necessidade de Wine.
+Permite configurar todos os botões, DPI, Polling Rate e os 14 modos de iluminação RGB diretamente no Linux, sem necessidade de Wine.
+
+---
+
+## ⚠️ Mouse travado depois de usar as versões 1.0.0 – 1.0.3
+
+Essas versões apagavam a identidade USB gravada no mouse. Ele deixava de ser `30fa:1040` e passava a aparecer como `30fa:1201`, que o programa oficial do Windows não reconhece, então nenhum reset funcionava.
+
+**Para recuperar:** abra a versão 1.0.4 ou mais nova, clique em **Resetar Fábrica** e depois desconecte e reconecte o mouse. Confira com `lsusb | grep -i 30fa`: deve aparecer `30fa:1040`.
 
 ---
 
@@ -30,11 +38,11 @@ sudo sh -c 'printf "KERNEL==\"hidraw*\", ATTRS{idVendor}==\"30fa\", ATTRS{idProd
 
 ### 2. Baixar e Executar o AppImage
 
-1. Baixe o executável `Mouse-Slits-V2-1.0.0-linux-x86_64.AppImage` da aba [Releases](https://github.com/kaguya-dev/mouse-slits-v2-linux/releases).
+1. Baixe o executável `Mouse-Slits-V2-1.0.4-linux-x86_64.AppImage` da aba [Releases](https://github.com/kaguya-dev/mouse-slits-v2-linux/releases).
 2. Dê permissão de execução e inicie:
 ```bash
-chmod +x Mouse-Slits-V2-1.0.0-linux-x86_64.AppImage
-./Mouse-Slits-V2-1.0.0-linux-x86_64.AppImage
+chmod +x Mouse-Slits-V2-1.0.4-linux-x86_64.AppImage
+./Mouse-Slits-V2-1.0.4-linux-x86_64.AppImage
 ```
 
 ---
@@ -43,13 +51,12 @@ chmod +x Mouse-Slits-V2-1.0.0-linux-x86_64.AppImage
 
 - **Mapeamento de Teclas (Botões 1 a 6)**:
   - Clique Esquerdo, Direito, Meio/Scroll, Avançar, Voltar, Troca de DPI.
-  - Funções de Fogo (Fire Key), Clique Duplo, Atalhos, Macros e Desligar.
+  - Botão de Fogo (Fire), Clique Duplo, DPI +/-, Alternar LED e Desligar.
 - **DPI e Parâmetros Avançados**:
-  - 6 Estágios de DPI customizáveis de 200 a 12800 DPI.
+  - 6 Estágios de DPI customizáveis de 200 a 7200 DPI.
   - Seletor de cores RGB individual por estágio de DPI.
   - Ativar/desativar estágios individuais.
   - Taxa de Relatório USB (Polling Rate): 125 Hz, 250 Hz, 500 Hz, 1000 Hz.
-  - Ajuste de sensibilidade, rolagem e velocidade de clique duplo.
 - **Iluminação RGB (14 Modos com Pré-visualização Animada)**:
   - 0: DPI Breathing
   - 1: Cycle Breathing
@@ -66,10 +73,9 @@ chmod +x Mouse-Slits-V2-1.0.0-linux-x86_64.AppImage
   - 12: Response
   - 13: LED Off
   - Ajuste de brilho (0 a 7), velocidade (1 a 7) e direção do fluxo.
-- **Perfis On-Board**:
-  - Alternância entre Perfis (Office, Game I, Game II) salvos diretamente na EEPROM do mouse.
-- **Gravação de Macros**:
-  - Suporte a sequências de cliques e offsets XY.
+- **Resetar Fábrica**: grava os padrões do fabricante no mouse e confere a gravação.
+
+Macros e troca de perfil ainda não são suportadas.
 
 ---
 

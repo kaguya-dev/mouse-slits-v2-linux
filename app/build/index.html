@@ -397,7 +397,6 @@
     <button class="tab-btn active" onclick="switchTab('buttons')" id="tabButtons">Botões</button>
     <button class="tab-btn" onclick="switchTab('dpi')" id="tabDpi">DPI & Avançado</button>
     <button class="tab-btn" onclick="switchTab('led')" id="tabLed">Iluminação (LED)</button>
-    <button class="tab-btn" onclick="switchTab('macro')" id="tabMacro">Macros</button>
   </nav>
 
   <main>
@@ -407,7 +406,7 @@
         <div class="mouse-preview-card">
           <img src="assets/mouseled/mouse.png" alt="Mouse" class="mouse-img">
           <div style="margin-top: 20px; font-size: 12px; color: var(--text-dim); text-align: center;">
-            Layout: 6 Botões programáveis com suporte a Perfis Office e Jogos
+            Layout: 6 botões programáveis
           </div>
         </div>
         <div class="card">
@@ -421,7 +420,7 @@
     <div class="tab-content" id="pane-dpi">
       <div class="grid-2">
         <div class="card">
-          <div class="card-title">Estágios de DPI (200 - 12800 DPI)</div>
+          <div class="card-title">Estágios de DPI (200 - 7200 DPI)</div>
           <div id="dpiStagesList"></div>
         </div>
         <div class="card">
@@ -440,29 +439,6 @@
             </div>
           </div>
 
-          <div class="slider-group" style="margin-top: 24px;">
-            <div class="slider-header">
-              <span>Velocidade do Ponteiro</span>
-              <span id="pointerSpeedVal">6 / 11</span>
-            </div>
-            <input type="range" min="1" max="11" value="6" oninput="document.getElementById('pointerSpeedVal').innerText = this.value + ' / 11'">
-          </div>
-
-          <div class="slider-group">
-            <div class="slider-header">
-              <span>Velocidade de Rolagem (Scroll)</span>
-              <span id="scrollSpeedVal">3 linhas</span>
-            </div>
-            <input type="range" min="1" max="10" value="3" oninput="document.getElementById('scrollSpeedVal').innerText = this.value + ' linhas'">
-          </div>
-
-          <div class="slider-group">
-            <div class="slider-header">
-              <span>Velocidade do Clique Duplo</span>
-              <span id="doubleSpeedVal">5</span>
-            </div>
-            <input type="range" min="1" max="10" value="5" oninput="document.getElementById('doubleSpeedVal').innerText = this.value">
-          </div>
 
           <div class="slider-group">
             <div class="slider-header">
@@ -510,7 +486,7 @@
               <span>Brilho do LED</span>
               <span id="ledBrightVal">7 / 7</span>
             </div>
-            <input type="range" min="0" max="7" value="7" id="ledBrightSlider" oninput="document.getElementById('ledBrightVal').innerText = this.value + ' / 7'; sendLiveLed();">
+            <input type="range" min="0" max="7" value="7" id="ledBrightSlider" oninput="config.led.brightness = +this.value; document.getElementById('ledBrightVal').innerText = this.value + ' / 7'">
           </div>
 
           <div class="slider-group" id="ledSpeedGroup">
@@ -518,7 +494,7 @@
               <span>Velocidade do Efeito</span>
               <span id="ledSpeedVal">4 / 7</span>
             </div>
-            <input type="range" min="1" max="7" value="4" id="ledSpeedSlider" oninput="document.getElementById('ledSpeedVal').innerText = this.value + ' / 7'; sendLiveLed();">
+            <input type="range" min="1" max="7" value="4" id="ledSpeedSlider" oninput="config.led.speed = +this.value; document.getElementById('ledSpeedVal').innerText = this.value + ' / 7'">
           </div>
 
           <div class="slider-group" id="ledDirGroup">
@@ -534,105 +510,46 @@
       </div>
     </div>
 
-    <!-- TAB 4: MACROS -->
-    <div class="tab-content" id="pane-macro">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title" style="justify-content: space-between;">
-            <span>Lista de Macros</span>
-            <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;" onclick="addMacro()">+ Nova Macro</button>
-          </div>
-          <div id="macroList" style="display: flex; flex-direction: column; gap: 6px;">
-            <div class="btn-mapping-item" style="cursor: pointer; border-left: 3px solid var(--primary);">
-              <div>
-                <strong>PUBG Anti-Recoil</strong>
-                <div style="font-size: 11px; color: var(--text-dim);">8 ações &bull; Repetição contínua</div>
-              </div>
-              <span class="info-tag">Ativa</span>
-            </div>
-            <div class="btn-mapping-item" style="cursor: pointer;">
-              <div>
-                <strong>Triple Click Burst</strong>
-                <div style="font-size: 11px; color: var(--text-dim);">6 ações &bull; 1 clique</div>
-              </div>
-              <span class="info-tag">Padrão</span>
-            </div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-title">Editor de Eventos de Macro</div>
-          <div style="background: #15181e; border-radius: 6px; padding: 14px; min-height: 220px; font-family: monospace; font-size: 12px; line-height: 1.6;" id="macroDetailBox">
-            1: Pressionar Botão Esquerdo [0ms]<br>
-            2: Esperar 25ms<br>
-            3: Soltar Botão Esquerdo<br>
-            4: Esperar 25ms<br>
-            5: Deslocamento Mouse XY (0, +4)<br>
-            6: Pressionar Botão Esquerdo [0ms]<br>
-            7: Esperar 25ms<br>
-            8: Soltar Botão Esquerdo
-          </div>
-          <div style="margin-top: 14px; display: flex; gap: 8px;">
-            <button class="btn btn-secondary" onclick="toast('Gravação de macros pronta para vincular a botões!')">Gravar Evento</button>
-            <button class="btn btn-secondary" onclick="toast('Macro exportada!')">Exportar</button>
-          </div>
-        </div>
-      </div>
-    </div>
   </main>
 
   <footer>
-    <div class="profile-selector">
-      <span style="font-weight: 600;">Perfil Ativo:</span>
-      <button class="profile-btn active" onclick="switchProfile(0)" id="prof0">Perfil 1 (Office)</button>
-      <button class="profile-btn" onclick="switchProfile(1)" id="prof1">Perfil 2 (Game I)</button>
-      <button class="profile-btn" onclick="switchProfile(2)" id="prof2">Perfil 3 (Game II)</button>
-    </div>
+    <span style="font-size: 12px; color: var(--text-dim);" id="footerHint">As mudanças só vão para o mouse ao clicar em Aplicar.</span>
     <div style="display: flex; gap: 10px;">
-      <button class="btn btn-danger" onclick="resetToDefaults()">Resetar Fábrica</button>
+      <button class="btn btn-danger" id="btnReset" onclick="resetToDefaults()">Resetar Fábrica</button>
       <button class="btn btn-primary" id="btnApply" onclick="applySettings()">Aplicar ao Mouse</button>
     </div>
   </footer>
 
   <div class="msg-toast" id="toastMsg">Configurações salvas no mouse com sucesso!</div>
 
+  <script src="slits-protocol.js"></script>
   <script>
     // Constants & Device state
     const VID = 0x30fa;
     const SUPPORTED_PIDS = [0x1040, 0x1201];
     let hidDevice = null;
-    let currentProfile = 0;
-    let currentPollingRate = 3; // 1000Hz
-    let currentLedMode = 7; // Ambilight
-    let currentLedDirection = 0;
-
-    const DPI_LEVELS = [
-      { dpi: 1200, code: 6, color: "#FFFF00", enabled: true },
-      { dpi: 1600, code: 8, color: "#0000FF", enabled: true },
-      { dpi: 2400, code: 11, color: "#00FFFF", enabled: true },
-      { dpi: 3200, code: 12, color: "#FF00FF", enabled: true },
-      { dpi: 4800, code: 14, color: "#FF0000", enabled: true },
-      { dpi: 7200, code: 17, color: "#00FF00", enabled: true }
-    ];
-    const DPI_DEFAULTS = DPI_LEVELS.map(s => ({ ...s }));
-    let activeDpiIndex = 0;
+    let memory = null; // Slits.SlitsMemory of the connected mouse
+    const clone = o => JSON.parse(JSON.stringify(o));
+    const FACTORY_CONFIG = Slits.decode(Slits.FACTORY);
+    let config = clone(FACTORY_CONFIG);
     let applying = false;
     let connecting = false;
 
+    // Function codes from the vendor's key table (2 is the middle click, 3 the right one).
     const BUTTON_OPTIONS = [
-      { id: 1, name: "Clique Esquerdo (Left Click)" },
-      { id: 2, name: "Clique Direito (Right Click)" },
-      { id: 3, name: "Clique Meio / Scroll (Middle)" },
-      { id: 4, name: "Voltar (Backward / K5)" },
-      { id: 5, name: "Avançar (Forward / K4)" },
+      { id: 1, name: "Clique Esquerdo (Left)" },
+      { id: 2, name: "Clique do Meio / Scroll (Middle)" },
+      { id: 3, name: "Clique Direito (Right)" },
+      { id: 5, name: "Avançar (Forward)" },
+      { id: 4, name: "Voltar (Backward)" },
       { id: 6, name: "Trocar DPI (DPI Loop)" },
-      { id: 8, name: "Botão de Fogo (Fire Key)" },
-      { id: 9, name: "Click Duplo (Double Click)" },
-      { id: 12, name: "Macro 1 (Atalho)" },
+      { id: 11, name: "DPI +" },
+      { id: 12, name: "DPI -" },
+      { id: 8, name: "Clique Duplo (Double Click)" },
+      { id: 9, name: "Botão de Fogo (Fire)" },
       { id: 21, name: "Alternar LED (LED Loop)" },
-      { id: 0, name: "Desligar / Nenhum" }
+      { id: 0, name: "Desligado" }
     ];
-
-    let buttonAssignments = [1, 2, 3, 5, 4, 6]; // K1..K6
 
     const LED_GIFS = {
       0: "LED_DPIBreathing.gif",
@@ -663,9 +580,6 @@
       } else if (tabId === 'led') {
         document.getElementById('tabLed').classList.add('active');
         document.getElementById('pane-led').classList.add('active');
-      } else if (tabId === 'macro') {
-        document.getElementById('tabMacro').classList.add('active');
-        document.getElementById('pane-macro').classList.add('active');
       }
     }
 
@@ -674,17 +588,19 @@
       container.innerHTML = '';
       const names = [
         "1: Botão Esquerdo (Left)",
-        "2: Botão Direito (Right)",
-        "3: Botão do Scroll (Middle)",
+        "2: Botão do Scroll (Middle)",
+        "3: Botão Direito (Right)",
         "4: Botão Lateral Avançar",
         "5: Botão Lateral Voltar",
         "6: Botão de Troca de DPI"
       ];
-      buttonAssignments.forEach((val, idx) => {
+      config.buttons.forEach((val, idx) => {
         const item = document.createElement('div');
         item.className = 'btn-mapping-item';
-        let selectHtml = `<select onchange="buttonAssignments[${idx}] = parseInt(this.value)">`;
-        BUTTON_OPTIONS.forEach(opt => {
+        let selectHtml = `<select onchange="config.buttons[${idx}] = parseInt(this.value)">`;
+        const options = BUTTON_OPTIONS.some(o => o.id === val) ? BUTTON_OPTIONS
+          : [...BUTTON_OPTIONS, { id: val, name: `Outra função (${val})` }];
+        options.forEach(opt => {
           selectHtml += `<option value="${opt.id}" ${opt.id === val ? 'selected' : ''}>${opt.name}</option>`;
         });
         selectHtml += `</select>`;
@@ -699,121 +615,99 @@
     function renderDpiStages() {
       const container = document.getElementById('dpiStagesList');
       container.innerHTML = '';
-      DPI_LEVELS.forEach((stage, idx) => {
+      config.stages.forEach((stage, idx) => {
         const row = document.createElement('div');
-        row.className = `dpi-stage-row ${idx === activeDpiIndex ? 'active' : ''}`;
+        row.className = `dpi-stage-row ${idx === config.activeStage ? 'active' : ''}`;
         row.innerHTML = `
           <input type="checkbox" ${stage.enabled ? 'checked' : ''} onchange="toggleStage(${idx}, this)">
           <span style="font-weight: 700; width: 60px;">DPI ${idx+1}</span>
-          <input type="color" value="${stage.color}" class="dpi-color-picker" onchange="DPI_LEVELS[${idx}].color = this.value">
+          <input type="color" value="${stage.color}" class="dpi-color-picker" onchange="config.stages[${idx}].color = this.value">
           <select style="flex: 1;" onchange="updateDpiValue(${idx}, parseInt(this.value))">
-            <option value="200" ${stage.dpi===200?'selected':''}>200 DPI</option>
-            <option value="400" ${stage.dpi===400?'selected':''}>400 DPI</option>
-            <option value="800" ${stage.dpi===800?'selected':''}>800 DPI</option>
-            <option value="1200" ${stage.dpi===1200?'selected':''}>1200 DPI</option>
-            <option value="1600" ${stage.dpi===1600?'selected':''}>1600 DPI</option>
-            <option value="2400" ${stage.dpi===2400?'selected':''}>2400 DPI</option>
-            <option value="3200" ${stage.dpi===3200?'selected':''}>3200 DPI</option>
-            <option value="4800" ${stage.dpi===4800?'selected':''}>4800 DPI</option>
-            <option value="6400" ${stage.dpi===6400?'selected':''}>6400 DPI</option>
-            <option value="7200" ${stage.dpi===7200?'selected':''}>7200 DPI</option>
-            <option value="12800" ${stage.dpi===12800?'selected':''}>12800 DPI</option>
+            ${Object.keys(Slits.DPI_CODES).map(d => `<option value="${d}" ${+d === stage.dpi ? 'selected' : ''}>${d} DPI</option>`).join('')}
           </select>
-          <button class="profile-btn ${idx===activeDpiIndex?'active':''}" onclick="setActiveDpi(${idx})">${idx===activeDpiIndex?'Ativo':'Definir'}</button>
+          <button class="profile-btn ${idx===config.activeStage?'active':''}" onclick="setActiveDpi(${idx})">${idx===config.activeStage?'Ativo':'Definir'}</button>
         `;
         container.appendChild(row);
       });
     }
 
-    // Single source of truth: DPI -> chip gear code.
-    // 200..2000 step 200 => 1..10, 2400 => 11, then 800 steps: 3200 => 12 ... 12800 => 24
-    const DPI_CODE_TABLE = {
-      200:1, 400:2, 600:3, 800:4, 1000:5, 1200:6, 1400:7, 1600:8, 1800:9, 2000:10,
-      2400:11, 3200:12, 4000:13, 4800:14, 5600:15, 6400:16, 7200:17,
-      8000:18, 8800:19, 9600:20, 10400:21, 11200:22, 12000:23, 12800:24
-    };
-
     function updateDpiValue(idx, val) {
-      if (!Number.isFinite(val) || !(val in DPI_CODE_TABLE)) {
-        toast("Valor de DPI inválido: " + val);
-        renderDpiStages();
-        return;
-      }
-      DPI_LEVELS[idx].dpi = val;
-      DPI_LEVELS[idx].code = DPI_CODE_TABLE[val];
-      if (idx === activeDpiIndex) {
-        sendLiveDpi();
-      }
+      config.stages[idx].dpi = val;
     }
 
     function toggleStage(idx, checkbox) {
-      const stage = DPI_LEVELS[idx];
-      if (!checkbox.checked) {
-        const othersEnabled = DPI_LEVELS.some((s, i) => i !== idx && s.enabled);
-        if (!othersEnabled) {
-          checkbox.checked = true;
-          toast("Pelo menos um estágio de DPI deve ficar ativo");
-          return;
-        }
-        stage.enabled = false;
-        if (idx === activeDpiIndex) {
-          activeDpiIndex = DPI_LEVELS.findIndex(s => s.enabled);
-        }
-      } else {
-        stage.enabled = true;
+      const stage = config.stages[idx];
+      if (!checkbox.checked && !config.stages.some((s, i) => i !== idx && s.enabled)) {
+        checkbox.checked = true;
+        toast("Pelo menos um estágio de DPI deve ficar ativo");
+        return;
+      }
+      stage.enabled = checkbox.checked;
+      if (!stage.enabled && idx === config.activeStage) {
+        config.activeStage = config.stages.findIndex(s => s.enabled);
       }
       renderDpiStages();
-      sendLiveDpi();
     }
 
     function setActiveDpi(idx) {
-      if (!DPI_LEVELS[idx] || !DPI_LEVELS[idx].enabled) {
+      if (!config.stages[idx].enabled) {
         toast("Ative este estágio antes de defini-lo como atual");
         return;
       }
-      activeDpiIndex = idx;
+      config.activeStage = idx;
       renderDpiStages();
-      sendLiveDpi();
     }
 
+    const POLL_HZ = [125, 250, 500, 1000];
     function setPollingRate(val) {
-      currentPollingRate = val;
-      const hz = [125, 250, 500, 1000][val];
-      document.getElementById('pollRateVal').innerText = hz + " Hz";
-      [0, 1, 2, 3].forEach(i => {
-        document.getElementById(`poll${i}`).classList.toggle('active', i === val);
+      config.pollingHz = POLL_HZ[val];
+      renderPolling();
+    }
+    function renderPolling() {
+      document.getElementById('pollRateVal').innerText = (config.pollingHz || '?') + " Hz";
+      POLL_HZ.forEach((hz, i) => {
+        document.getElementById(`poll${i}`).classList.toggle('active', hz === config.pollingHz);
       });
     }
 
     function onLedModeChange(val) {
-      currentLedMode = parseInt(val);
-      const sel = document.getElementById('ledModeSelect');
-      document.getElementById('ledEffectName').innerText = sel.options[sel.selectedIndex].text;
-      const gifName = LED_GIFS[currentLedMode] || "LED_Ambilight.gif";
-      document.getElementById('ledGifPreview').src = `assets/mouseled/${gifName}`;
-      sendLiveLed();
+      config.led.mode = parseInt(val);
+      renderLed();
     }
 
     function setLedDirection(val) {
-      currentLedDirection = val;
-      document.getElementById('dir0').classList.toggle('active', val === 0);
-      document.getElementById('dir1').classList.toggle('active', val === 1);
-      sendLiveLed();
+      config.led.direction = val;
+      renderLed();
     }
 
-    function switchProfile(prof) {
-      currentProfile = prof;
-      [0, 1, 2].forEach(p => {
-        document.getElementById(`prof${p}`).classList.toggle('active', p === prof);
-      });
-      toast(`Perfil ${prof+1} selecionado`);
+    function renderLed() {
+      const { mode, speed, brightness, direction } = config.led;
+      const sel = document.getElementById('ledModeSelect');
+      sel.value = String(mode);
+      document.getElementById('ledEffectName').innerText = sel.options[sel.selectedIndex].text;
+      document.getElementById('ledGifPreview').src = `assets/mouseled/${LED_GIFS[mode] || "LED_Ambilight.gif"}`;
+      document.getElementById('ledBrightSlider').value = brightness;
+      document.getElementById('ledBrightVal').innerText = brightness + ' / 7';
+      document.getElementById('ledSpeedSlider').value = speed;
+      document.getElementById('ledSpeedVal').innerText = speed + ' / 7';
+      document.getElementById('dir0').classList.toggle('active', direction === 0);
+      document.getElementById('dir1').classList.toggle('active', direction === 1);
     }
 
-    function toast(text) {
+    function render() {
+      renderButtons();
+      renderDpiStages();
+      renderPolling();
+      renderLed();
+    }
+
+    let toastTimer = null;
+    function toast(text, ms = 3000) {
       const el = document.getElementById('toastMsg');
       el.innerText = text;
       el.style.display = 'block';
-      setTimeout(() => { el.style.display = 'none'; }, 3000);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, ms);
     }
 
     // --- WebHID Protocol Implementation ---
@@ -827,37 +721,52 @@
       return list.find(isConfigInterface) || null;
     }
 
+    // Slits.SlitsMemory transport over WebHID
+    function hidTransport(dev) {
+      return {
+        set: payload => dev.sendFeatureReport(0x07, payload),
+        get: async () => {
+          const v = await dev.receiveFeatureReport(0x07);
+          // Chromium puts the report ID first
+          return v.getUint8(v.byteLength > 7 ? 1 : 0);
+        }
+      };
+    }
+
     async function connectDevice() {
-      if (connecting) return;
+      if (connecting || hidDevice) return;
       connecting = true;
       try {
         if (!navigator.hid) {
           toast("WebHID não suportado ou sem permissão");
           return;
         }
-        const devices = await navigator.hid.getDevices();
         const matching = list => (list || []).filter(d => d.vendorId === VID && SUPPORTED_PIDS.includes(d.productId));
-        let mouseDev = pickConfigInterface(matching(devices));
+        let mouseDev = pickConfigInterface(matching(await navigator.hid.getDevices()));
         if (!mouseDev) {
-          const req = await navigator.hid.requestDevice({
+          const candidates = matching(await navigator.hid.requestDevice({
             filters: SUPPORTED_PIDS.map(productId => ({ vendorId: VID, productId }))
-          });
-          const candidates = matching(req);
+          }));
           mouseDev = pickConfigInterface(candidates);
           if (!mouseDev && candidates.length > 0) {
             toast("Mouse encontrado, mas sem a interface de configuração (relatório 7).");
-            return;
           }
         }
-        if (mouseDev) {
-          if (!mouseDev.opened) {
-            await mouseDev.open();
-          }
-          hidDevice = mouseDev;
-          document.getElementById('statusDot').classList.add('connected');
-          document.getElementById('statusText').innerText = "Mouse Conectado";
-          document.getElementById('btnConnect').style.display = "none";
-          toast("Mouse Slits V2 conectado com sucesso!");
+        if (!mouseDev) return;
+        if (!mouseDev.opened) await mouseDev.open();
+        const mem = new Slits.SlitsMemory(hidTransport(mouseDev));
+        const image = await mem.read();
+        hidDevice = mouseDev;
+        memory = mem;
+        document.getElementById('statusDot').classList.add('connected');
+        document.getElementById('statusText').innerText = "Mouse Conectado";
+        document.getElementById('btnConnect').style.display = "none";
+        if (image.slice(0, 7).every((v, i) => v === Slits.FACTORY[i])) {
+          config = Slits.decode(image);
+          render();
+          toast("Mouse conectado. Configuração lida do mouse.");
+        } else {
+          toast("A memória deste mouse está danificada. Clique em Resetar Fábrica para recuperá-lo.", 12000);
         }
       } catch (err) {
         console.error(err);
@@ -869,175 +778,46 @@
 
     function markDisconnected() {
       hidDevice = null;
+      memory = null;
       document.getElementById('statusDot').classList.remove('connected');
       document.getElementById('statusText').innerText = "Mouse desconectado";
       document.getElementById('btnConnect').style.display = "";
     }
 
-    // All reports go through one queue so they never interleave. Resolves true/false, never rejects.
-    let sendChain = Promise.resolve(true);
-    let lastSendError = '';
-    function sendFeatureReport(payload) {
-      const p = sendChain.then(async () => {
-        if (!hidDevice) return false;
-        try {
-          await hidDevice.sendFeatureReport(0x07, payload);
-          return true;
-        } catch (e) {
-          console.warn("sendFeatureReport error:", e);
-          lastSendError = (e && e.message) || String(e);
-          return false;
-        }
-      });
-      sendChain = p;
-      return p;
-    }
-
-    function sendLiveDpi() {
-      if (applying) return;
-      // Report ID 0x07, byte 1: 0x09, byte 2: active_stage, byte 3: gear_code, byte 4: enable_mask
-      const activeStage = activeDpiIndex;
-      const gearCode = DPI_LEVELS[activeStage].code;
-      let mask = 0;
-      DPI_LEVELS.forEach((s, idx) => {
-        if (s.enabled) mask |= (1 << idx);
-      });
-      // gear code needs 5 bits (up to 24): keep it whole in its own byte instead of overflowing a nibble
-      const data = new Uint8Array([0x09, activeStage, gearCode & 0xFF, mask, 0x00, 0x00, 0x00]);
-      sendFeatureReport(data);
-    }
-
-    function sendLiveLed() {
-      if (applying) return;
-      const bright = parseInt(document.getElementById('ledBrightSlider').value);
-      const speed = parseInt(document.getElementById('ledSpeedSlider').value);
-      const b3 = (currentLedMode << 4) | (bright & 0x0F);
-      const data = new Uint8Array([0x13, 0x7F, b3, (speed << 4) | (currentLedDirection & 0x0F), 0x00, 0x20, 0x07]);
-      sendFeatureReport(data);
-    }
-
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
-
-    async function writeEepromChunk(addr, bytes) {
-      const len = bytes.length;
-      const addrLo = addr & 0xFF;
-      const addrHi = (addr >> 8) & 0xFF;
-      for (let i = 0; i < len; i++) {
-        if (!await sendFeatureReport(new Uint8Array([0x18, 0x03, i, addrLo, addrHi, bytes[i], len - 1]))) return false;
-      }
-      await sleep(4);
-      if (!await sendFeatureReport(new Uint8Array([0x18, 0x09, 0x00, addrLo, addrHi, 0x00, len - 1]))) return false;
-      await sleep(12);
-      return sendFeatureReport(new Uint8Array([0x18, 0x00, 0x00, addrLo, addrHi, 0x00, 0x00]));
-    }
-
-    async function reloadEeprom() {
-      if (!await sendFeatureReport(new Uint8Array([0x18, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00]))) return false;
-      await sleep(5);
-      return sendFeatureReport(new Uint8Array([0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]));
-    }
-
-    async function applySettings() {
+    // Runs one write at a time. makeImage gets the mouse's current memory and returns the wanted one.
+    async function writeToMouse(makeImage, done) {
       if (applying) return;
       applying = true;
+      const buttons = ['btnApply', 'btnReset'].map(id => document.getElementById(id));
+      buttons.forEach(b => { b.disabled = true; });
       try {
-        await doApplySettings();
+        if (!hidDevice) await connectDevice();
+        if (!hidDevice) {
+          toast("Conecte o mouse primeiro!");
+          return;
+        }
+        toast("Gravando no mouse...");
+        await memory.write(makeImage(await memory.read()));
+        config = Slits.decode(await memory.read());
+        render();
+        toast(done, 8000);
+      } catch (e) {
+        console.error(e);
+        toast("Falha ao gravar no mouse: " + e.message, 10000);
       } finally {
         applying = false;
-        document.getElementById('btnApply').disabled = false;
+        buttons.forEach(b => { b.disabled = false; });
       }
     }
 
-    async function doApplySettings() {
-      document.getElementById('btnApply').disabled = true;
-      if (!hidDevice) {
-        await connectDevice();
-        if (!hidDevice) {
-          toast("Conecte o mouse primeiro antes de aplicar!");
-          return;
-        }
-      }
-
-      toast("Gravando configurações na EEPROM do mouse...");
-      
-      // Build 0x80 bytes EEPROM map
-      const eeprom = new Uint8Array(0x80);
-      eeprom[0x00] = 0x5A;
-      eeprom[0x01] = ((currentProfile & 3) << 5) | 3;
-      eeprom[0x07] = 0x00;
-
-      // Profile 0 Buttons K1..K6
-      buttonAssignments.forEach((code, idx) => {
-        eeprom[0x08 + idx] = Math.max(0, Math.min(255, code | 0));
-      });
-
-      // Active DPI & Mask
-      eeprom[0x18] = activeDpiIndex & 0x0F;
-      let mask = 0;
-      DPI_LEVELS.forEach((s, idx) => {
-        if (s.enabled) mask |= (1 << idx);
-      });
-      eeprom[0x19] = mask;
-      eeprom[0x1A] = currentPollingRate & 3;
-
-      // LED mode
-      const bright = parseInt(document.getElementById('ledBrightSlider').value);
-      eeprom[0x1C] = (currentLedMode << 4) | (bright & 0x0F);
-      eeprom[0x1D] = 0x7F;
-
-      // 6 DPI stages
-      DPI_LEVELS.forEach((s, idx) => {
-        eeprom[0x20 + idx] = s.code & 0xFF;
-      });
-
-      // Write in 16-byte chunks
-      for (let addr = 0; addr < 0x80; addr += 16) {
-        const chunk = eeprom.slice(addr, addr + 16);
-        if (!await writeEepromChunk(addr, chunk)) {
-          toast("Falha ao gravar no mouse (bloco 0x" + addr.toString(16) + ")" + (lastSendError ? ": " + lastSendError : "") + ". Operação abortada.");
-          return;
-        }
-      }
-
-      if (!await reloadEeprom()) {
-        toast("Falha ao recarregar a EEPROM do mouse.");
-        return;
-      }
-      applying = false;
-      sendLiveDpi();
-      sendLiveLed();
-      applying = true;
-
-      toast("Todas as configurações foram salvas com sucesso no mouse!");
+    function applySettings() {
+      const wanted = clone(config);
+      return writeToMouse(image => Slits.encode(image, wanted), "Configurações gravadas e conferidas no mouse!");
     }
 
     function resetToDefaults() {
-      buttonAssignments = [1, 2, 3, 5, 4, 6];
-      DPI_LEVELS.splice(0, DPI_LEVELS.length, ...DPI_DEFAULTS.map(x => ({ ...x })));
-      activeDpiIndex = 0;
-      currentLedMode = 7;
-      currentLedDirection = 0;
-      currentPollingRate = 3;
-      const bright = document.getElementById('ledBrightSlider');
-      const speed = document.getElementById('ledSpeedSlider');
-      bright.value = 7;
-      speed.value = 4;
-      document.getElementById('ledBrightVal').innerText = '7 / 7';
-      document.getElementById('ledSpeedVal').innerText = '4 / 7';
-      document.getElementById('dir0').classList.add('active');
-      document.getElementById('dir1').classList.remove('active');
-      renderButtons();
-      renderDpiStages();
-      setPollingRate(3);
-      document.getElementById('ledModeSelect').value = "7";
-      onLedModeChange(7);
-      switchProfile(0);
-      sendLiveDpi();
-      toast("Valores de fábrica restaurados na interface. Clique em Aplicar para gravar no mouse.");
-    }
-
-    function addMacro() {
-      toast("Criar nova macro: funcionalidade disponível.");
+      if (!confirm("Apagar as configurações do mouse e gravar os padrões de fábrica?")) return;
+      return writeToMouse(() => Slits.FACTORY, "Padrão de fábrica gravado. Desconecte e reconecte o mouse para concluir.");
     }
 
     function changeLanguage(lang) {
@@ -1045,14 +825,12 @@
         document.getElementById('tabButtons').innerText = "Buttons";
         document.getElementById('tabDpi').innerText = "DPI & Advanced";
         document.getElementById('tabLed').innerText = "Lighting (LED)";
-        document.getElementById('tabMacro').innerText = "Macros";
         document.getElementById('statusText').innerText = hidDevice ? "Mouse Connected" : "Looking for mouse...";
         document.getElementById('btnConnect').innerText = "Connect Mouse";
       } else {
         document.getElementById('tabButtons').innerText = "Botões";
         document.getElementById('tabDpi').innerText = "DPI & Avançado";
         document.getElementById('tabLed').innerText = "Iluminação (LED)";
-        document.getElementById('tabMacro').innerText = "Macros";
         document.getElementById('statusText').innerText = hidDevice ? "Mouse Conectado" : "Buscando mouse...";
         document.getElementById('btnConnect').innerText = "Conectar Mouse";
       }
@@ -1060,9 +838,7 @@
 
     // Auto-detect on startup
     window.addEventListener('DOMContentLoaded', () => {
-      renderButtons();
-      renderDpiStages();
-      setPollingRate(3);
+      render();
       if (navigator.hid && navigator.hid.addEventListener) {
         navigator.hid.addEventListener('disconnect', e => {
           if (hidDevice && e.device === hidDevice) markDisconnected();
